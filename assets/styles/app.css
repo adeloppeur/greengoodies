@@ -73,6 +73,85 @@ a {
     font-size: 14px;
 }
 
+/* ---------- Formulaires (connexion, inscription) ---------- */
+/* Style simple en attendant les captures Figma de ces pages */
+.formulaire {
+    max-width: 420px;
+    margin: 60px auto;           /* centré dans la page */
+    padding: 0 20px;
+}
+
+.formulaire h1 {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;      /* étiquette au-dessus du champ */
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.champ label {
+    font-size: 14px;
+}
+
+.champ input[type="text"],
+.champ input[type="email"],
+.champ input[type="password"] {
+    padding: 10px 12px;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    font: inherit;
+    background-color: #FFFFFF;
+}
+
+.champ-case {
+    flex-direction: row;         /* case à cocher et texte sur la même ligne */
+    align-items: center;
+}
+
+.bouton {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--texte);
+    color: #FFFFFF;
+    font: inherit;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* message "Identifiants incorrects" */
+.erreur {
+    color: #C0392B;
+    margin-bottom: 16px;
+}
+
+/* erreurs sous chaque champ : form_errors() fait une liste <ul> */
+.erreur-champ ul {
+    list-style: none;
+    color: #C0392B;
+    font-size: 13px;
+}
+
+.erreur-champ:not(:empty) {
+    margin: -10px 0 12px;        /* collé au champ du dessus */
+}
+
+.lien-bas {
+    margin-top: 24px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.lien-bas a {
+    text-decoration: underline;
+}
+
 /* ---------- Petits écrans : on réduit les marges ---------- */
 @media (max-width: 768px) {
     .header,

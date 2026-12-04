@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - GreenGoodies{% endblock %}
+
+{# Petit raccourci : un champ = étiquette, puis la case, puis ses erreurs EN DESSOUS (demandé par les specs).
+   form_row() mettrait les erreurs au-dessus du champ. #}
+{% macro champ(field) %}
+    <div class="champ">
+        {{ form_label(field) }}
+        {{ form_widget(field) }}
+        <div class="erreur-champ">{{ form_errors(field) }}</div>
+    </div>
+{% endmacro %}
+
+{% block body %}
+    <div class="formulaire">
+        <h1>Inscription</h1>
+
+        {# novalidate : on coupe les bulles du navigateur pour que ce soit Symfony qui vérifie (specs) #}
+        {{ form_start(registrationForm, {attr: {novalidate: 'novalidate'}}) }}
+            {{ _self.champ(registrationForm.firstname) }}
+            {{ _self.champ(registrationForm.lastname) }}
+            {{ _self.champ(registrationForm.email) }}
+            {{ _self.champ(registrationForm.plainPassword.first) }}
+            {{ _self.champ(registrationForm.plainPassword.second) }}
+            {# erreurs du mot de passe lui-même (vide, trop court, pas identique) #}
+            <div class="erreur-champ">{{ form_errors(registrationForm.plainPassword) }}</div>
+
+            <div class="champ champ-case">
+                {{ form_widget(registrationForm.agreeTerms) }}
+                {{ form_label(registrationForm.agreeTerms) }}
+            </div>
+            <div class="erreur-champ">{{ form_errors(registrationForm.agreeTerms) }}</div>
+
+            <button type="submit" class="bouton">S'inscrire</button>
+        {{ form_end(registrationForm) }}
+
+        <p class="lien-bas">Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+    </div>
+{% endblock %}

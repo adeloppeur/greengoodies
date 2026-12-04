@@ -376,7 +376,7 @@ const STEPS = [
     "Pas de gestion des produits dans l'énoncé : en production, le catalogue viendrait d'un back-office."
   ]
 },
-{ titre: "Structure et design", statut: "current",
+{ titre: "Structure et design", statut: "done", date: "27/11/2026",
   objectif: "base.html.twig avec le menu et le pied de page, CSS fidèle aux maquettes Figma.",
   plan: [
     "✓ base.html.twig = le cadre commun : {% include %} du menu et du pied de page autour du {% block body %}",
@@ -385,8 +385,7 @@ const STEPS = [
     "✓ assets/styles/app.css (AssetMapper) : couleurs, police Inter et marges relevées dans Figma",
     "✓ make:controller Home : page d'accueil vide à l'adresse /, pour voir le gabarit",
     "✓ Green code : sensiolabs/minify-bundle, CSS et JS minifiés à asset-map:compile (app.css : 2 267 → 870 octets)",
-    "✓ Green code : logo converti en WebP (1 940 → 1 288 octets), console.log d'exemple retiré de app.js",
-    "Photos des produits exportées de Figma, converties en WebP (avec les pages)"
+    "✓ Green code : logo converti en WebP (1 940 → 1 288 octets), console.log d'exemple retiré de app.js"
   ],
   pourquoi: [
     "Le menu et le pied de page sont écrits une seule fois : chaque page fait {% extends 'base.html.twig' %}.",
@@ -395,10 +394,29 @@ const STEPS = [
     "Minification : le cours s'arrête à asset-map:compile ; sensiolabs/minify-bundle (SensioLabs, créateurs de Symfony) se branche dessus. Mes commentaires restent dans app.css, seule la version envoyée au navigateur est compressée.",
     "WebP : même image, fichier plus léger, donc moins de données transférées à chaque visite."
   ] },
-{ titre: "Inscription et connexion", statut: "todo",
-  objectif: "make:registration-form et make:security:form-login, validations et connexion automatique après inscription." },
+{ titre: "Inscription et connexion", statut: "current", date: "04/12/2026",
+  objectif: "Pages /login et /register générées par le Maker, puis adaptées aux specs : champs, messages en français, connexion automatique.",
+  plan: [
+    "✓ make:security:form-login : SecurityController (/login), vue security/login.html.twig, form_login dans security.yaml",
+    "✓ Déconnexion : route /logout + clé logout du firewall (retour à l'accueil)",
+    "✓ make:registration-form : RegistrationController (/register), RegistrationFormType, vue registration/register.html.twig",
+    "✓ Formulaire : Prénom, Nom, Email, Mot de passe + Confirmation (RepeatedType), case « J'accepte les CGU de GreenGoodies »",
+    "✓ Validator dans User.php : NotBlank (prénom, nom, email), Email, UniqueEntity (email déjà utilisé)",
+    "✓ Erreurs en français sous chaque champ ; « Identifiants incorrects » sur la page de connexion",
+    "✓ Liens du menu branchés : Connexion, Inscription, Déconnexion",
+    "✓ Testé : formulaire vide, email invalide, mots de passe différents, email déjà pris, inscription + connexion automatique, mauvais mot de passe",
+    "Design des deux pages selon Figma (captures à recevoir)"
+  ],
+  pourquoi: [
+    "Le cours utilise le Maker et le composant Security : la vérification du mot de passe est faite par Symfony (form_login), pas par du code maison.",
+    "Les règles sur le prénom, le nom et l'email sont dans l'entité : elles s'appliquent à tout formulaire qui crée un User.",
+    "Le mot de passe et la case CGU ne sont pas des colonnes (mapped: false) : leurs règles sont dans le formulaire.",
+    "novalidate sur le formulaire : c'est Symfony qui vérifie les données, comme le demandent les specs (le JS n'est pas obligatoire).",
+    "UniqueEntity affiche une erreur propre ; la contrainte UNIQUE de la base reste en sécurité si deux inscriptions arrivent en même temps.",
+    "Jeton CSRF caché dans le formulaire de connexion : un autre site ne peut pas envoyer le formulaire à la place du client."
+  ] },
 { titre: "Accueil et page produit", statut: "todo",
-  objectif: "Liste des produits avec description courte, page de détail avec le formulaire de quantité." },
+  objectif: "Liste des produits avec description courte, page de détail avec le formulaire de quantité, photos des produits en WebP." },
 { titre: "Panier et commande", statut: "todo",
   objectif: "Ajouter / mettre à jour, vider le panier, valider la commande avec un message de confirmation." },
 { titre: "Mon compte", statut: "todo",

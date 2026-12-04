@@ -1,5 +1,5 @@
 {# Menu du site : logo a gauche, liens a droite.
-   Les liens pointent vers # pour l'instant, on les branche quand les pages existeront. #}
+   Les liens encore en # seront branchés quand leurs pages existeront. #}
 <header class="header">
     {# le logo ramène a l'accueil (route app_home de HomeController) #}
     <a href="{{ path('app_home') }}" class="header-logo">
@@ -13,10 +13,10 @@
             <a href="#">Nos produits</a>
             <a href="#">Mon panier</a>
             <a href="#">Mon compte</a>
-            <a href="#">Déconnexion</a>
+            <a href="{{ path('app_logout') }}">Déconnexion</a>   {# géré par logout dans security.yaml #}
         {% else %}
-            <a href="#">Connexion</a>
-            <a href="#">Inscription</a>
+            <a href="{{ path('app_login') }}">Connexion</a>       {# SecurityController #}
+            <a href="{{ path('app_register') }}">Inscription</a>  {# RegistrationController #}
         {% endif %}
     </nav>
 </header>

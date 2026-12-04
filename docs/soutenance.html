@@ -671,12 +671,28 @@ const QUESTIONS = [
     piege: "Hacher n'est <b>pas</b> chiffrer : un chiffrement se déchiffre, un hachage non. Et le hachage des fixtures n'est pas dans un controller, mais dans la factory."
   },
   {
+    theme: "Sécurité",
+    q: "Comment fonctionne la connexion ?",
+    oral: "La page a été créée avec <code>make:security:form-login</code>. Le controller affiche seulement le formulaire. C'est <b>form_login</b>, dans <code>security.yaml</code>, qui vérifie l'e-mail et le mot de passe : il retrouve le client par son e-mail (le provider) et compare le mot de passe haché. Si c'est faux, la page affiche « Identifiants incorrects ».",
+    code: `<span class="c"># security.yaml</span>\nform_login:\n    login_path: app_login   <span class="c"># page du formulaire</span>\n    check_path: app_login   <span class="c"># où il est vérifié</span>\n    enable_csrf: true\nlogout:\n    path: app_logout\n    target: app_home`,
+    mots: ["make:security:form-login", "security.yaml", "firewall", "form_login", "provider", "AuthenticationUtils", "CSRF", "logout"],
+    piege: "Il n'y a pas de code de vérification dans SecurityController : c'est le firewall qui le fait. La méthode <code>logout()</code> n'est jamais exécutée, le firewall intercepte <code>/logout</code> avant."
+  },
+  {
+    theme: "Sécurité",
+    q: "Comment les données de l'inscription sont-elles vérifiées ?",
+    oral: "Par le composant <b>Validator</b>, côté serveur. Les règles du prénom, du nom et de l'e-mail sont dans l'entité User (<code>NotBlank</code>, <code>Email</code>, <code>UniqueEntity</code>). Le mot de passe et la case CGU ne sont pas des colonnes, donc leurs règles sont dans le formulaire : <code>RepeatedType</code> pour la confirmation, <code>IsTrue</code> pour la case. Si tout est bon, le controller hache le mot de passe, enregistre le client et le connecte.",
+    code: `<span class="c">// User.php</span>\n#[UniqueEntity(fields: ['email'], message: 'Un compte existe déjà...')]\n#[Assert\\NotBlank] #[Assert\\Email]\nprivate ?string $email = null;\n\n<span class="c">// RegistrationController.php</span>\nif ($form->isSubmitted() && $form->isValid()) {\n    $user->setPassword($hasher->hashPassword($user, $plainPassword));\n    $entityManager->persist($user);\n    $entityManager->flush();\n    return $security->login($user, 'form_login', 'main');\n}`,
+    mots: ["make:registration-form", "FormType", "Validator", "NotBlank", "Email", "UniqueEntity", "RepeatedType", "IsTrue", "mapped: false", "isValid()", "novalidate"],
+    piege: "<code>novalidate</code> coupe les bulles du navigateur pour que ce soit bien Symfony qui vérifie, comme le demandent les specs. Les erreurs sont affichées <b>sous</b> chaque champ (<code>form_errors</code> après <code>form_widget</code>)."
+  },
+  {
     theme: "Twig",
     q: "Comment avez-vous organisé le header et le footer ?",
     oral: "Dans <code>base.html.twig</code>, le squelette commun à toutes les pages. Le header et le footer sont dans des fichiers séparés du dossier <code>partials</code>, ajoutés avec <code>include</code>. Chaque page fait <code>extends</code> de base et remplit le <code>block body</code>.",
     code: `{% include 'partials/_header.html.twig' %}\n&lt;main class="main"&gt;{% block body %}{% endblock %}&lt;/main&gt;\n{% include 'partials/_footer.html.twig' %}`,
     mots: ["base.html.twig", "extends", "include", "block", "partials", "_header", "app.user", "path()"],
-    piege: "Le header change selon <code>app.user</code> : connecté → Panier, Mon compte, Déconnexion ; sinon → Connexion, Inscription."
+    piege: "Le header change selon <code>app.user</code> : connecté → Nos produits, Mon panier, Mon compte, Déconnexion ; sinon → Connexion, Inscription."
   },
   {
     theme: "Green code",
@@ -787,7 +803,6 @@ document.getElementById("voile").addEventListener("click", e => {
    4. À VENIR
    ====================================================== */
 const AVENIR = [
-  ["Inscription et connexion", "make:registration-form, form_login dans security.yaml, Validator et UniqueEntity."],
   ["Accueil et page produit", "ProductRepository dans le controller, liste des produits et page détail."],
   ["Panier (pages)", "Ajouter, vider, valider : le controller qui utilise Order et OrderItem."],
   ["Mon compte", "Liste des commandes validées, activation de l'API, suppression du compte."],

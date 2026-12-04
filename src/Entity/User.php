@@ -6,8 +6,10 @@ use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Un client de GreenGoodies.
@@ -22,6 +24,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[ORM\Table(name: '`user`')]
 // Deux comptes ne peuvent pas avoir le même email (contrôle fait aussi par la base).
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
+// Même règle côté Validator : le formulaire d'inscription affiche une erreur sous le champ au lieu de planter.
+#[UniqueEntity(fields: ['email'], message: 'Un compte existe déjà avec cette adresse email.')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     // Clé primaire, numérotée automatiquement par la base.
@@ -32,6 +36,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     // Identifiant de connexion (voir getUserIdentifier et le provider de security.yaml).
     #[ORM\Column(length: 180)]
+    #[Assert\NotBlank(message: 'Veuillez saisir votre email.')]          // champ obligatoire
+    #[Assert\Email(message: "L'adresse email n'est pas valide.")]      // doit ressembler à nom@site.fr
     private ?string $email = null;
 
     /**
@@ -52,9 +58,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez saisir votre prénom.')]        // champ obligatoire
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Veuillez saisir votre nom.')]           // champ obligatoire
     private ?string $lastname = null;
 
     // Accès à l'API : désactivé à l'inscription, le client l'active depuis "Mon compte".
