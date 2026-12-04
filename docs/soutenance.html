@@ -687,6 +687,14 @@ const QUESTIONS = [
     piege: "<code>novalidate</code> coupe les bulles du navigateur pour que ce soit bien Symfony qui vérifie, comme le demandent les specs. Les erreurs sont affichées <b>sous</b> chaque champ (<code>form_errors</code> après <code>form_widget</code>)."
   },
   {
+    theme: "Sécurité",
+    q: "Quelles commandes avez-vous utilisées, et comment le Maker a-t-il su quoi mettre dans le formulaire ?",
+    oral: "Deux commandes : <code>make:security:form-login</code> pour la connexion et <code>make:registration-form</code> pour l'inscription. Le Maker s'appuie sur le <b>provider</b> de <code>security.yaml</code>, écrit par <code>make:user</code> : il y trouve l'entité <b>User</b> et son identifiant, l'<b>email</b>. Il génère donc l'email, le mot de passe et la case CGU. J'ai ajouté à la main le <b>prénom</b>, le <b>nom</b> et la <b>confirmation du mot de passe</b>, demandés par les specs.",
+    code: `symfony console make:security:form-login\nsymfony console make:registration-form\n  <span class="c"># UniqueEntity ? yes · e-mail de vérification ? no</span>\n  <span class="c"># connexion automatique ? yes · tests ? no</span>\n\n<span class="c"># security.yaml : ce que le Maker lit</span>\nproviders:\n    app_user_provider:\n        entity:\n            class: App\\Entity\\User   <span class="c"># la classe des utilisateurs</span>\n            property: email          <span class="c"># l'identifiant</span>`,
+    mots: ["make:security:form-login", "make:registration-form", "provider", "security.yaml", "make:user", "identifiant email", "PasswordAuthenticatedUserInterface", "plainPassword", "agreeTerms"],
+    piege: "Le Maker ne lit que l'identifiant et le mot de passe, pas les autres colonnes de User. Pas d'e-mail de vérification : ce n'est pas dans les specs. Et il n'a pas ajouté UniqueEntity ni la déconnexion tout seul : je les ai écrits à la main."
+  },
+  {
     theme: "Twig",
     q: "Comment avez-vous organisé le header et le footer ?",
     oral: "Dans <code>base.html.twig</code>, le squelette commun à toutes les pages. Le header et le footer sont dans des fichiers séparés du dossier <code>partials</code>, ajoutés avec <code>include</code>. Chaque page fait <code>extends</code> de base et remplit le <code>block body</code>.",
