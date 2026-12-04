@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenGoodies · Antisèche de soutenance</title>
+<style>
+  :root {
+    --fond: #FFFDF7;
+    --carte: #FFFFFF;
+    --bordure: #ECEAE2;
+    --texte: #333333;
+    --gris: #7A7A72;
+    --vert: #2F6B4F;
+    --vert-moyen: #5E9A6E;
+    --vert-clair: #E8F0E3;
+    --rouge: #C8553D;
+    --rouge-clair: #F8E3DD;
+    --jaune: #F2C14E;
+    --jaune-clair: #FBF1D6;
+    --code: #F4F3EE;
+    --rayon: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fond); color: var(--texte);
+    font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+  }
+  code, pre { font-family: "Cascadia Code", Consolas, monospace; font-size: 13px; }
+
+  /* ---------- En-tête ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,253,247,.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--bordure);
+  }
+  .barre { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .logo { font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+  .logo span { color: var(--gris); font-weight: 400; font-size: 14px; }
+  .pastille-logo { width: 30px; height: 30px; border-radius: 9px; background: var(--vert); display: grid; place-items: center; }
+  nav { display: flex; gap: 4px; background: var(--vert-clair); padding: 4px; border-radius: 12px; }
+  nav button {
+    border: 0; background: transparent; padding: 7px 14px; border-radius: 9px; cursor: pointer;
+    font: inherit; font-size: 14px; color: var(--vert); transition: background .2s, color .2s;
+  }
+  nav button.actif { background: var(--carte); color: var(--texte); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .recherche { margin-left: auto; position: relative; }
+  .recherche input {
+    width: 290px; padding: 9px 14px 9px 36px; border: 1px solid var(--bordure); border-radius: 11px;
+    background: var(--carte); font: inherit; font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .recherche input:focus { border-color: var(--vert-moyen); box-shadow: 0 0 0 3px var(--vert-clair); }
+  .recherche svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+  .recherche kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--gris); border: 1px solid var(--bordure); border-radius: 5px; padding: 0 5px; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+  section.page { display: none; animation: entree .35s ease; }
+  section.page.visible { display: block; }
+  @keyframes entree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; }
+  .sous-titre { color: var(--gris); margin: 0 0 24px; }
+  .carte { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 22px; }
+  .etiquette { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 20px; background: var(--vert-clair); color: var(--vert); }
+  .etiquette.avenir { background: var(--jaune-clair); color: #8A6A12; }
+  .oral {
+    border-left: 3px solid var(--vert-moyen); background: var(--vert-clair); padding: 10px 14px; border-radius: 0 10px 10px 0; margin: 12px 0;
+  }
+  .oral b { color: var(--vert); }
+  pre { background: var(--code); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; line-height: 1.5; }
+  pre .c { color: #8A8A80; }
+  pre .k { color: var(--vert); font-weight: 600; }
+  .bouton {
+    border: 1px solid var(--bordure); background: var(--carte); padding: 8px 14px; border-radius: 10px; cursor: pointer;
+    font: inherit; font-size: 14px; transition: background .2s, border-color .2s, transform .1s;
+  }
+  .bouton:hover { border-color: var(--vert-moyen); background: var(--vert-clair); }
+  .bouton:active { transform: scale(.97); }
+  .bouton.plein { background: var(--vert); border-color: var(--vert); color: #fff; }
+  .bouton.plein:hover { background: #255840; }
+  .bouton.danger:hover { border-color: var(--rouge); background: var(--rouge-clair); }
+
+  /* ---------- Schéma ---------- */
+  .schema-zone { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; margin-top: 20px; }
+  #schema { width: 100%; height: auto; display: block; }
+  .table-svg { cursor: pointer; }
+  .table-svg rect.cadre { fill: #fff; stroke: var(--bordure); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+  .table-svg:hover rect.cadre { stroke: var(--vert-moyen); }
+  .table-svg.choisie rect.cadre { stroke: var(--vert); stroke-width: 2.5; }
+  .table-svg rect.tete { fill: var(--vert-clair); transition: fill .4s; }
+  .table-svg.supprimee rect.cadre { fill: var(--rouge-clair); stroke: var(--rouge); }
+  .table-svg.supprimee rect.tete { fill: #F1C6BA; }
+  .table-svg.gardee rect.cadre { stroke: var(--vert); stroke-width: 2.5; }
+  .table-svg.refus { animation: secoue .45s; }
+  .table-svg.refus rect.cadre { stroke: var(--jaune); stroke-width: 3; }
+  @keyframes secoue { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  .nom-table { font-weight: 600; font-size: 16px; fill: var(--texte); }
+  .col { font: 13px Consolas, monospace; fill: var(--texte); }
+  .col.fk { fill: var(--vert); font-weight: 600; }
+  .badge { font: 600 9px Inter, sans-serif; }
+  .lien { stroke: var(--vert-moyen); stroke-width: 2; stroke-dasharray: 6 5; animation: defile 1s linear infinite; fill: none; }
+  @keyframes defile { to { stroke-dashoffset: -11; } }
+  .cardinal { font: 600 13px Inter, sans-serif; fill: var(--vert); }
+  .nom-lien { font: 11px Consolas, monospace; fill: var(--gris); }
+  .regle { font: 600 10px Inter, sans-serif; }
+
+  .detail h2 { margin: 0 0 6px; font-size: 19px; }
+  .detail ul { padding-left: 18px; margin: 8px 0; }
+  .detail li { margin: 3px 0; }
+  .vide { color: var(--gris); text-align: center; padding: 30px 10px; }
+
+  .simulateur { margin-top: 20px; }
+  .simulateur h3 { margin: 0 0 4px; font-size: 16px; }
+  .boutons { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .message {
+    min-height: 48px; padding: 12px 14px; border-radius: 10px; background: var(--code);
+    transition: background .3s;
+  }
+  .message.rouge { background: var(--rouge-clair); }
+  .message.jaune { background: var(--jaune-clair); }
+  .message.vert { background: var(--vert-clair); }
+
+  /* ---------- Panier ---------- */
+  .panier-zone { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+  .etapes { list-style: none; margin: 0; padding: 0; position: relative; }
+  .etapes::before { content: ""; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; background: var(--bordure); }
+  .etapes li {
+    position: relative; padding: 8px 10px 8px 46px; margin: 2px 0; border-radius: 10px; cursor: pointer;
+    transition: background .25s; color: var(--gris);
+  }
+  .etapes li:hover { background: var(--vert-clair); }
+  .etapes li .num {
+    position: absolute; left: 3px; top: 7px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--carte); border: 2px solid var(--bordure); display: grid; place-items: center; font-size: 12px; font-weight: 600;
+    transition: background .3s, border-color .3s, color .3s;
+  }
+  .etapes li.faite { color: var(--texte); }
+  .etapes li.faite .num { border-color: var(--vert-moyen); color: var(--vert); }
+  .etapes li.active { background: var(--vert-clair); color: var(--texte); font-weight: 500; }
+  .etapes li.active .num { background: var(--vert); border-color: var(--vert); color: #fff; transform: scale(1.1); }
+  .commandes { display: flex; gap: 8px; margin-top: 14px; }
+
+  .base { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .mini-table { border: 1px solid var(--bordure); border-radius: 10px; overflow: hidden; }
+  .mini-table .titre { background: var(--vert-clair); padding: 6px 10px; font: 600 13px Consolas, monospace; color: var(--vert); }
+  .mini-table table { width: 100%; border-collapse: collapse; font: 12px Consolas, monospace; }
+  .mini-table th { text-align: left; padding: 5px 8px; color: var(--gris); font-weight: 400; border-bottom: 1px solid var(--bordure); }
+  .mini-table td { padding: 6px 8px; border-bottom: 1px solid var(--bordure); }
+  .mini-table tr.nouvelle td { animation: surligne 1.6s ease; }
+  .mini-table td.change { animation: surligne 1.6s ease; }
+  @keyframes surligne { 0% { background: var(--jaune); } 100% { background: transparent; } }
+  .mini-table .rien td { color: var(--gris); text-align: center; font-style: italic; }
+  .statut { padding: 1px 7px; border-radius: 6px; font-size: 11px; }
+  .statut.cart { background: var(--jaune-clair); color: #8A6A12; }
+  .statut.validated { background: var(--vert-clair); color: var(--vert); }
+
+  /* ---------- Questions ---------- */
+  .outils-q { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .filtre {
+    border: 1px solid var(--bordure); background: var(--carte); padding: 6px 13px; border-radius: 20px; cursor: pointer;
+    font: inherit; font-size: 13px; transition: all .2s;
+  }
+  .filtre.actif { background: var(--vert); border-color: var(--vert); color: #fff; }
+  .outils-q .bouton { margin-left: auto; }
+  .questions { display: grid; gap: 12px; }
+  .question { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+  .question:hover { border-color: #D8D5C8; }
+  .question.ouverte { border-color: var(--vert-moyen); box-shadow: 0 4px 16px rgba(47,107,79,.08); }
+  .question .entete { display: flex; align-items: center; gap: 14px; padding: 15px 18px; cursor: pointer; }
+  .question .q { font-weight: 500; flex: 1; }
+  .question .theme { font-size: 12px; color: var(--gris); white-space: nowrap; }
+  .fleche { transition: transform .3s; flex-shrink: 0; }
+  .question.ouverte .fleche { transform: rotate(180deg); }
+  .corps { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .question.ouverte .corps { grid-template-rows: 1fr; }
+  .corps > div { overflow: hidden; }
+  .corps .interieur { padding: 0 18px 18px; }
+  .mots { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .mot { font-size: 12px; padding: 2px 9px; border-radius: 20px; background: var(--code); color: var(--texte); }
+  .piege { font-size: 14px; background: var(--jaune-clair); padding: 9px 13px; border-radius: 10px; margin-top: 10px; }
+  .piege b { color: #8A6A12; }
+  mark { background: var(--jaune); border-radius: 3px; padding: 0 2px; }
+  .aucun { display: none; text-align: center; color: var(--gris); padding: 30px; }
+
+  /* Mode entraînement */
+  .voile { position: fixed; inset: 0; background: rgba(40,45,40,.35); display: none; place-items: center; z-index: 50; padding: 20px; }
+  .voile.ouvert { display: grid; animation: entree .25s; }
+  .fenetre { background: var(--carte); border-radius: 18px; max-width: 640px; width: 100%; padding: 28px; max-height: 88vh; overflow-y: auto; }
+  .fenetre .q { font-size: 20px; font-weight: 600; margin: 8px 0 18px; }
+  .reponse-cachee { display: none; animation: entree .3s; }
+  .reponse-cachee.vue { display: block; }
+
+  /* ---------- À venir ---------- */
+  .grille-avenir { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .avenir-carte { background: var(--carte); border: 1px dashed #D8D5C8; border-radius: var(--rayon); padding: 18px; opacity: .75; }
+  .avenir-carte h3 { margin: 8px 0 6px; font-size: 16px; }
+  .avenir-carte p { margin: 0; color: var(--gris); font-size: 14px; }
+
+  @media (max-width: 900px) {
+    .schema-zone, .panier-zone { grid-template-columns: 1fr; }
+    .recherche { margin-left: 0; width: 100%; }
+    .recherche input { width: 100%; }
+    .base { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="barre">
+    <div class="logo">
+      <div class="pastille-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/></svg>
+      </div>
+      GreenGoodies <span>antisèche de soutenance</span>
+    </div>
+    <nav>
+      <button data-page="schema" class="actif">Les données</button>
+      <button data-page="panier">Le panier</button>
+      <button data-page="questions">Questions du jury</button>
+      <button data-page="avenir">À venir</button>
+    </nav>
+    <div class="recherche">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A7A72" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="recherche" type="search" placeholder="Rechercher : cascade, webp, hachage…" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= LES DONNÉES ================= -->
+  <section class="page visible" id="page-schema">
+    <h1>Comment les données sont rangées</h1>
+    <p class="sous-titre">4 entités = 4 tables dans PostgreSQL. Clique sur une table pour voir son rôle.</p>
+
+    <div class="carte"><svg id="schema" viewBox="0 0 1150 265"></svg></div>
+    <div class="schema-zone">
+      <div class="carte">
+        <div class="simulateur" style="margin-top:0">
+          <h3>Qu'est-ce qui est supprimé avec quoi ?</h3>
+          <div class="boutons">
+            <button class="bouton danger" data-sim="client">Supprimer un client</button>
+            <button class="bouton danger" data-sim="commande">Supprimer une commande</button>
+            <button class="bouton danger" data-sim="vider">Vider le panier</button>
+            <button class="bouton danger" data-sim="produit">Supprimer un produit commandé</button>
+            <button class="bouton" data-sim="reset">Remettre à zéro</button>
+          </div>
+          <div class="message" id="message-sim">Choisis une action pour voir ce qui se passe dans la base.</div>
+        </div>
+      </div>
+
+      <div class="carte detail" id="detail">
+        <div class="vide">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B8B6AA" stroke-width="1.6"><path d="M9 11l3 3 8-8"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+          <p>Clique sur une table du schéma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LE PANIER ================= -->
+  <section class="page" id="page-panier">
+    <h1>La vie d'un panier</h1>
+    <p class="sous-titre">Un panier n'est pas une table à part : c'est une commande avec le statut <code>cart</code>. Suis les étapes et regarde la base changer.</p>
+
+    <div class="panier-zone">
+      <div class="carte">
+        <ol class="etapes" id="etapes"></ol>
+        <div class="commandes">
+          <button class="bouton" id="prec">← Précédent</button>
+          <button class="bouton plein" id="suiv">Suivant →</button>
+          <button class="bouton" id="auto" title="Lecture automatique">▶</button>
+        </div>
+      </div>
+      <div class="carte">
+        <div id="texte-etape"></div>
+        <div class="base">
+          <div class="mini-table"><div class="titre">order</div><table id="t-order"></table></div>
+          <div class="mini-table"><div class="titre">order_item</div><table id="t-item"></table></div>
+        </div>
+        <div id="code-etape"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUESTIONS ================= -->
+  <section class="page" id="page-questions">
+    <h1>Questions du jury</h1>
+    <p class="sous-titre">Clique sur une question pour voir quoi répondre. La partie en vert, c'est la phrase à dire à l'oral.</p>
+    <div class="outils-q" id="filtres">
+      <button class="bouton plein" id="hasard">S'entraîner : question au hasard</button>
+    </div>
+    <div class="questions" id="liste-questions"></div>
+    <p class="aucun" id="aucun">Aucune question ne contient ce mot.</p>
+  </section>
+
+  <!-- ================= À VENIR ================= -->
+  <section class="page" id="page-avenir">
+    <h1>Ce qui reste à construire</h1>
+    <p class="sous-titre">Ces parties seront ajoutées à l'antisèche au fur et à mesure du projet.</p>
+    <div class="grille-avenir" id="grille-avenir"></div>
+  </section>
+</main>
+
+<!-- Fenêtre du mode entraînement -->
+<div class="voile" id="voile">
+  <div class="fenetre">
+    <span class="etiquette" id="e-theme"></span>
+    <div class="q" id="e-question"></div>
+    <button class="bouton plein" id="e-voir">Voir la réponse</button>
+    <div class="reponse-cachee" id="e-reponse"></div>
+    <div class="boutons" style="margin-top:18px">
+      <button class="bouton" id="e-autre">Une autre question</button>
+      <button class="bouton" id="e-fermer">Fermer (Échap)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======================================================
+   1. LES 4 TABLES (repris de src/Entity)
+   ====================================================== */
+const TABLES = {
+  user: {
+    x: 0, nom: "user", entite: "User",
+    cols: [["id","PK"],["email",""],["roles",""],["password",""],["firstname",""],["lastname",""],["api_active",""]],
+    role: "Un client du site. Il se connecte avec son e-mail et son mot de passe.",
+    points: [
+      "<code>email</code> est unique (<code>UniqueConstraint</code>) : deux comptes ne peuvent pas avoir le même.",
+      "<code>password</code> contient le mot de passe <b>haché</b>, jamais le vrai.",
+      "<code>api_active</code> : le client a-t-il activé l'accès API ? (faux par défaut)",
+      "<code>orders</code> existe côté PHP (OneToMany) mais <b>ne crée pas de colonne</b>.",
+      "Le nom de table est entre guillemets (<code>`user`</code>) car <code>user</code> est un mot réservé de PostgreSQL."
+    ],
+    oral: "La table user contient les clients. Le mot de passe y est stocké haché, et l'e-mail est unique."
+  },
+  order: {
+    x: 310, nom: "order", entite: "Order",
+    cols: [["id","PK"],["customer_id","FK"],["status",""],["validated_at",""]],
+    role: "Une commande. Tant que <code>status = cart</code>, c'est le panier.",
+    points: [
+      "<code>customer_id</code> : la colonne qui relie la commande à son client (ManyToOne).",
+      "<code>status</code> vaut <code>cart</code> (panier) ou <code>validated</code> (commande validée).",
+      "<code>validated_at</code> est vide tant que le panier n'est pas validé.",
+      "Client supprimé → ses commandes sont supprimées (<code>onDelete: 'CASCADE'</code>).",
+      "<code>getTotal()</code> calcule le total de la commande à partir de ses lignes."
+    ],
+    oral: "Le panier, c'est une commande au statut cart. Quand on valide, on passe le statut à validated et on enregistre la date."
+  },
+  item: {
+    x: 620, nom: "order_item", entite: "OrderItem",
+    cols: [["id","PK"],["parent_order_id","FK"],["product_id","FK"],["quantity",""],["unit_price",""]],
+    role: "Une ligne de commande : quel produit, combien, à quel prix.",
+    points: [
+      "<code>parent_order_id</code> : à quelle commande appartient la ligne.",
+      "<code>product_id</code> : quel produit. On garde seulement son numéro, pas une copie du produit.",
+      "<code>unit_price</code> : on recopie le prix au moment de l'achat, pour qu'il ne change pas si le prix du produit change plus tard.",
+      "Commande supprimée → ses lignes sont supprimées (<code>onDelete: 'CASCADE'</code>).",
+      "Ligne retirée du panier → supprimée par Doctrine (<code>orphanRemoval: true</code>)."
+    ],
+    oral: "OrderItem fait le lien entre une commande et un produit, avec la quantité et le prix payé."
+  },
+  product: {
+    x: 930, nom: "product", entite: "Product",
+    cols: [["id","PK"],["name",""],["short_description",""],["full_description",""],["price",""],["picture",""]],
+    role: "Un produit du catalogue. Les 9 produits viennent des fixtures (maquette Figma).",
+    points: [
+      "<code>short_description</code> : la phrase courte de la page d'accueil.",
+      "<code>full_description</code> (type TEXT) : le long texte de la page produit.",
+      "<code>picture</code> : le nom du fichier de la photo.",
+      "Le produit ne connaît pas les commandes : c'est <code>order_item</code> qui pointe vers lui.",
+      "Pas de CASCADE de ce côté : un produit déjà commandé ne peut pas être supprimé."
+    ],
+    oral: "La table product, c'est le catalogue. Elle ne dépend de rien : ce sont les lignes de commande qui pointent vers elle."
+  }
+};
+
+const LIENS = [
+  { de: "user", a: "order", fk: "customer_id", regle: "CASCADE" },
+  { de: "order", a: "item", fk: "parent_order_id", regle: "CASCADE + orphanRemoval" },
+  { de: "product", a: "item", fk: "product_id", regle: "pas de cascade", inverse: true }
+];
+
+const LARG = 220, HAUT_TETE = 40, LIGNE = 24, Y0 = 20;
+const svg = document.getElementById("schema");
+const NS = "http://www.w3.org/2000/svg";
+function el(nom, attrs, parent) {
+  const e = document.createElementNS(NS, nom);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function hauteur(t) { return HAUT_TETE + t.cols.length * LIGNE + 12; }
+
+// Liens (dessinés d'abord, sous les tables)
+LIENS.forEach(l => {
+  const g = el("g", {}, svg);
+  // "1" côté parent, "n" côté enfant
+  const gauche = l.inverse ? TABLES[l.a] : TABLES[l.de];
+  const droite = l.inverse ? TABLES[l.de] : TABLES[l.a];
+  const x1 = gauche.x + LARG, x2 = droite.x, y = Y0 + 62;
+  el("path", { d: `M${x1} ${y} L${x2} ${y}`, class: "lien" }, g);
+  el("text", { x: x1 + 6, y: y - 8, class: "cardinal" }, g).textContent = l.inverse ? "n" : "1";
+  el("text", { x: x2 - 16, y: y - 8, class: "cardinal" }, g).textContent = l.inverse ? "1" : "n";
+  const milieu = (x1 + x2) / 2;
+  el("text", { x: milieu, y: y + 20, "text-anchor": "middle", class: "nom-lien" }, g).textContent = l.fk;
+  const r = el("text", { x: milieu, y: y + 36, "text-anchor": "middle", class: "regle", fill: l.regle === "pas de cascade" ? "#8A6A12" : "#C8553D" }, g);
+  l.regle.split(" + ").forEach((morceau, i) => {     // une règle par ligne pour tenir entre les tables
+    el("tspan", { x: milieu, dy: i ? 13 : 0 }, r).textContent = (i ? "+ " : "") + morceau;
+  });
+});
+
+// Tables
+const groupes = {};
+for (const cle in TABLES) {
+  const t = TABLES[cle];
+  const place = el("g", { transform: `translate(${t.x} ${Y0})` }, svg);   // position fixe
+  const g = el("g", { class: "table-svg", "data-table": cle }, place);       // groupe animé (secousse)
+  el("rect", { class: "cadre", width: LARG, height: hauteur(t), rx: 12 }, g);
+  el("rect", { class: "tete", width: LARG, height: HAUT_TETE, rx: 12 }, g);
+  el("rect", { class: "tete", y: HAUT_TETE - 12, width: LARG, height: 12 }, g);
+  el("text", { x: 14, y: 26, class: "nom-table" }, g).textContent = t.nom;
+  el("text", { x: LARG - 14, y: 26, "text-anchor": "end", class: "nom-lien" }, g).textContent = t.entite + ".php";
+  t.cols.forEach(([nom, type], i) => {
+    const y = HAUT_TETE + 22 + i * LIGNE;
+    if (type) {
+      el("rect", { x: 12, y: y - 12, width: 22, height: 15, rx: 4, fill: type === "PK" ? "#FBF1D6" : "#E8F0E3" }, g);
+      el("text", { x: 23, y: y - 1, "text-anchor": "middle", class: "badge", fill: type === "PK" ? "#8A6A12" : "#2F6B4F" }, g).textContent = type;
+    }
+    el("text", { x: 42, y, class: "col" + (type === "FK" ? " fk" : "") }, g).textContent = nom;
+  });
+  g.addEventListener("click", () => montrerTable(cle));
+  groupes[cle] = g;
+}
+
+function montrerTable(cle) {
+  const t = TABLES[cle];
+  Object.values(groupes).forEach(g => g.classList.remove("choisie"));
+  groupes[cle].classList.add("choisie");
+  const d = document.getElementById("detail");
+  d.innerHTML = `
+    <span class="etiquette">${t.entite}.php → table ${t.nom}</span>
+    <h2 style="margin-top:10px">${t.entite}</h2>
+    <p>${t.role}</p>
+    <ul>${t.points.map(p => `<li>${p}</li>`).join("")}</ul>
+    <div class="oral"><b>À dire :</b> ${t.oral}</div>`;
+  d.animate([{ opacity: 0, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
+}
+
+/* Simulateur de suppression */
+const SIMU = {
+  client: {
+    suite: [["user","supprimee"],["order","supprimee"],["item","supprimee"],["product","gardee"]],
+    couleur: "rouge",
+    texte: "Le client est supprimé → PostgreSQL supprime <b>ses commandes</b> (CASCADE sur <code>customer_id</code>) → puis <b>leurs lignes</b> (CASCADE sur <code>parent_order_id</code>). Les <b>produits restent</b> : ils appartiennent au catalogue."
+  },
+  commande: {
+    suite: [["order","supprimee"],["item","supprimee"],["user","gardee"],["product","gardee"]],
+    couleur: "rouge",
+    texte: "La commande est supprimée → ses <b>lignes partent avec</b> (CASCADE). Le client et les produits ne bougent pas."
+  },
+  vider: {
+    suite: [["item","supprimee"],["order","gardee"]],
+    couleur: "vert",
+    texte: "On retire les lignes de la collection <code>items</code> → Doctrine les supprime grâce à <code>orphanRemoval: true</code>. La commande (le panier) reste, mais vide."
+  },
+  produit: {
+    suite: [["product","refus"]],
+    couleur: "jaune",
+    texte: "<b>Refusé par PostgreSQL.</b> Une ligne de commande pointe encore vers ce produit et il n'y a pas de CASCADE de ce côté. C'est voulu : on garde l'historique des commandes."
+  }
+};
+let minuteurs = [];
+function remettre() {
+  minuteurs.forEach(clearTimeout); minuteurs = [];
+  Object.values(groupes).forEach(g => g.classList.remove("supprimee", "gardee", "refus", "choisie"));
+  const m = document.getElementById("message-sim");
+  m.className = "message"; m.innerHTML = "Choisis une action pour voir ce qui se passe dans la base.";
+}
+document.querySelectorAll("[data-sim]").forEach(b => b.addEventListener("click", () => {
+  remettre();
+  const s = SIMU[b.dataset.sim];
+  if (!s) return;
+  s.suite.forEach(([cle, etat], i) => {
+    minuteurs.push(setTimeout(() => groupes[cle].classList.add(etat), 150 + i * 450));
+  });
+  minuteurs.push(setTimeout(() => {
+    const m = document.getElementById("message-sim");
+    m.className = "message " + s.couleur; m.innerHTML = s.texte;
+  }, 150 + s.suite.length * 450));
+}));
+
+/* ======================================================
+   2. LE PANIER, ÉTAPE PAR ÉTAPE
+   ====================================================== */
+const DATE = "2026-12-04 15:42";
+const ETAPES = [
+  {
+    titre: "Le client se connecte",
+    texte: "Le client <b>test@greengoodies.fr</b> (id 1) est connecté. Il n'a encore rien acheté : les deux tables sont vides.",
+    orders: [], items: [],
+    code: `<span class="c">// Dans un controller, le client connecté :</span>\n$user = $this->getUser();`
+  },
+  {
+    titre: "Il ajoute un produit",
+    texte: "Il n'a pas de panier, donc on crée une <b>commande au statut <code>cart</code></b>. Puis on ajoute une ligne : le produit, la quantité et le prix du moment.",
+    orders: [[1, 1, "cart", "NULL"]],
+    items: [[1, 1, "Savon Bio", 2, "18.90"]],
+    nouv: { o: [0], i: [0] },
+    code: `$order = new Order();                     <span class="c">// status = 'cart' par défaut</span>\n$order->setCustomer($user);\n$item = new OrderItem();\n$item->setProduct($produit)->setQuantity(2)\n     ->setUnitPrice($produit->getPrice());  <span class="c">// on recopie le prix</span>\n$order->addItem($item);`
+  },
+  {
+    titre: "Il ajoute un 2e produit",
+    texte: "Il a déjà un panier (une commande <code>cart</code>), donc on <b>ne crée pas de nouvelle commande</b> : on ajoute juste une ligne.",
+    orders: [[1, 1, "cart", "NULL"]],
+    items: [[1, 1, "Savon Bio", 2, "18.90"], [2, 1, "Gourde en bois", 1, "16.90"]],
+    nouv: { i: [1] },
+    code: `<span class="c">// on cherche le panier du client avant d'en créer un</span>\n$order->addItem($item);`
+  },
+  {
+    titre: "Il valide sa commande",
+    texte: "Deux changements sur <b>la même ligne</b> de la table <code>order</code> : le statut passe à <code>validated</code> et on enregistre la date. Total : 2 × 18,90 + 16,90 = <b>54,70 €</b> (<code>getTotal()</code>).",
+    orders: [[1, 1, "validated", DATE]],
+    items: [[1, 1, "Savon Bio", 2, "18.90"], [2, 1, "Gourde en bois", 1, "16.90"]],
+    change: [[0, 2], [0, 3]],
+    code: `$order->setStatus(Order::STATUS_VALIDATED);\n$order->setValidatedAt(new \\DateTimeImmutable());`
+  },
+  {
+    titre: "Il recommence un achat",
+    texte: "La commande validée reste dans l'historique (page « Mon compte »). Le nouvel achat crée <b>une nouvelle commande <code>cart</code></b>.",
+    orders: [[1, 1, "validated", DATE], [2, 1, "cart", "NULL"]],
+    items: [[1, 1, "Savon Bio", 2, "18.90"], [2, 1, "Gourde en bois", 1, "16.90"], [3, 2, "Shot Tropical", 3, "4.50"]],
+    nouv: { o: [1], i: [2] },
+    code: `<span class="c">// même code qu'à l'étape 2 : nouveau panier</span>\n$order = new Order();`
+  },
+  {
+    titre: "Il vide son panier",
+    texte: "Les lignes du panier sont retirées de la collection : <code>orphanRemoval</code> les supprime. La commande 2 reste, vide. La commande 1 (validée) n'est pas touchée.",
+    orders: [[1, 1, "validated", DATE], [2, 1, "cart", "NULL"]],
+    items: [[1, 1, "Savon Bio", 2, "18.90"], [2, 1, "Gourde en bois", 1, "16.90"]],
+    code: `foreach ($order->getItems() as $item) {\n    $order->removeItem($item);   <span class="c">// orphanRemoval → DELETE</span>\n}`
+  }
+];
+let etape = 0, lecture = null;
+const listeEtapes = document.getElementById("etapes");
+ETAPES.forEach((e, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="num">${i + 1}</span>${e.titre}`;
+  li.addEventListener("click", () => { arreter(); allerA(i); });
+  listeEtapes.appendChild(li);
+});
+
+function tableHTML(entetes, lignes, nouvelles = [], changes = [], statutCol = -1) {
+  let h = "<tr>" + entetes.map(t => `<th>${t}</th>`).join("") + "</tr>";
+  if (!lignes.length) return h + `<tr class="rien"><td colspan="${entetes.length}">aucune ligne</td></tr>`;
+  lignes.forEach((l, i) => {
+    h += `<tr class="${nouvelles.includes(i) ? "nouvelle" : ""}">` + l.map((v, j) => {
+      const ch = changes.some(([a, b]) => a === i && b === j) ? "change" : "";
+      const val = j === statutCol ? `<span class="statut ${v}">${v}</span>` : v;
+      return `<td class="${ch}">${val}</td>`;
+    }).join("") + "</tr>";
+  });
+  return h;
+}
+
+function allerA(i) {
+  etape = Math.max(0, Math.min(ETAPES.length - 1, i));
+  const e = ETAPES[etape];
+  [...listeEtapes.children].forEach((li, k) => {
+    li.classList.toggle("active", k === etape);
+    li.classList.toggle("faite", k < etape);
+  });
+  document.getElementById("texte-etape").innerHTML = `<span class="etiquette">Étape ${etape + 1} / ${ETAPES.length}</span><h2 style="margin:10px 0 6px;font-size:19px">${e.titre}</h2><p style="margin:0">${e.texte}</p>`;
+  const n = e.nouv || {};
+  document.getElementById("t-order").innerHTML = tableHTML(["id", "customer_id", "status", "validated_at"], e.orders, n.o, e.change, 2);
+  document.getElementById("t-item").innerHTML = tableHTML(["id", "parent_order_id", "produit", "qté", "unit_price"], e.items, n.i);
+  document.getElementById("code-etape").innerHTML = `<pre>${e.code}</pre><span class="etiquette avenir">Le controller du panier est à venir : ici, les méthodes des entités déjà codées.</span>`;
+  document.getElementById("prec").disabled = etape === 0;
+  document.getElementById("suiv").disabled = etape === ETAPES.length - 1;
+}
+function arreter() { clearInterval(lecture); lecture = null; document.getElementById("auto").textContent = "▶"; }
+document.getElementById("prec").onclick = () => { arreter(); allerA(etape - 1); };
+document.getElementById("suiv").onclick = () => { arreter(); allerA(etape + 1); };
+document.getElementById("auto").onclick = () => {
+  if (lecture) return arreter();
+  if (etape === ETAPES.length - 1) allerA(0);
+  document.getElementById("auto").textContent = "❚❚";
+  lecture = setInterval(() => { if (etape >= ETAPES.length - 1) return arreter(); allerA(etape + 1); }, 3200);
+};
+allerA(0);
+
+/* ======================================================
+   3. LES QUESTIONS DU JURY
+   ====================================================== */
+const QUESTIONS = [
+  {
+    theme: "Projet",
+    q: "Présente-nous le projet en quelques phrases.",
+    oral: "GreenGoodies est un site <b>e-commerce</b> de produits écologiques, fait avec Symfony 7.4 et PostgreSQL. Le client peut créer un compte, ajouter des produits au panier, valider sa commande et voir ses commandes dans « Mon compte ». Il y a aussi une <b>API</b> qui donne la liste des produits aux partenaires, protégée par un token JWT.",
+    mots: ["e-commerce", "Symfony 7.4 LTS", "PostgreSQL", "4 entités", "API JWT", "green code", "Git / GitHub"],
+    piege: "Ce n'est pas un site vitrine : on vend. Et l'API sert à <b>lire</b> les produits, pas à en ajouter."
+  },
+  {
+    theme: "Données",
+    q: "Comment avez-vous créé les tables de la base ?",
+    oral: "Avec le Maker : <code>make:entity</code> crée la classe PHP. Ensuite <code>make:migration</code> <b>écrit</b> le fichier SQL, et <code>doctrine:migrations:migrate</code> l'<b>exécute</b> sur PostgreSQL.",
+    code: `symfony console make:entity Product\nsymfony console make:migration\nsymfony console doctrine:migrations:migrate`,
+    mots: ["entité", "Doctrine", "migration", "doctrine_migration_versions", "ORM"],
+    piege: "La table <code>doctrine_migration_versions</code> retient les migrations déjà jouées : on ne les rejoue pas deux fois."
+  },
+  {
+    theme: "Données",
+    q: "Comment une table est-elle reliée à un controller ?",
+    oral: "Par trois étages : l'<b>entité</b> décrit la table, le <b>repository</b> va chercher les lignes, et le <b>controller</b> reçoit le repository puis envoie les données à la vue Twig.",
+    code: `#[Route('/', name: 'app_home')]\npublic function index(ProductRepository $repo): Response\n{\n    return $this->render('home/index.html.twig', [\n        'products' => $repo->findAll(),   <span class="c">// SELECT * FROM product</span>\n    ]);\n}`,
+    mots: ["Entity", "Repository", "Controller", "injection de dépendances", "findAll()", "render()"],
+    piege: "Ce code sera écrit avec la page d'accueil. Aujourd'hui le controller existe, mais il n'affiche pas encore les produits."
+  },
+  {
+    theme: "Panier",
+    q: "Comment le panier est-il géré ?",
+    oral: "Le panier n'est pas une table à part : c'est une <b>commande (Order) au statut <code>cart</code></b>. Chaque produit ajouté est une ligne <b>OrderItem</b> avec la quantité et le prix.",
+    code: `public const STATUS_CART = 'cart';\nprivate string $status = self::STATUS_CART;   <span class="c">// valeur par défaut</span>`,
+    mots: ["Order", "status", "cart", "OrderItem", "un seul panier par client"],
+    voir: "panier"
+  },
+  {
+    theme: "Panier",
+    q: "Que se passe-t-il quand on valide une commande ?",
+    oral: "On change deux colonnes de <b>la même commande</b> : <code>status</code> passe à <code>validated</code>, et <code>validated_at</code> reçoit la date du jour.",
+    code: `$order->setStatus(Order::STATUS_VALIDATED);\n$order->setValidatedAt(new \\DateTimeImmutable());`,
+    mots: ["validated", "validatedAt → validated_at", "DateTimeImmutable", "getTotal()"],
+    piege: "En PHP la propriété s'appelle <code>validatedAt</code>. Doctrine en fait la colonne <code>validated_at</code> (camelCase → snake_case).",
+    voir: "panier"
+  },
+  {
+    theme: "Données",
+    q: "Comment un client est-il relié à ses commandes ?",
+    oral: "Un client a <b>plusieurs</b> commandes, une commande a <b>un seul</b> client. C'est une relation <b>ManyToOne</b> côté Order : c'est elle qui crée la colonne <code>customer_id</code>. Côté User, <code>orders</code> est une OneToMany, une simple liste PHP sans colonne.",
+    code: `<span class="c">// Order.php : crée la colonne customer_id</span>\n#[ORM\\ManyToOne(inversedBy: 'orders')]\nprivate ?User $customer = null;\n\n<span class="c">// User.php : pas de colonne</span>\n#[ORM\\OneToMany(targetEntity: Order::class, mappedBy: 'customer')]\nprivate Collection $orders;`,
+    mots: ["ManyToOne", "OneToMany", "clé étrangère", "customer_id", "mappedBy", "inversedBy"],
+    piege: "<code>items</code> et <code>orders</code> ne sont <b>pas des colonnes</b>. La colonne est toujours du côté « plusieurs » (ManyToOne).",
+    voir: "schema"
+  },
+  {
+    theme: "Données",
+    q: "Si on supprime un client, que devient le reste ?",
+    oral: "Ses commandes et leurs lignes sont supprimées par PostgreSQL grâce à <code>onDelete: 'CASCADE'</code>. Les produits restent, car ils font partie du catalogue. À ne pas confondre avec <code>orphanRemoval</code>, qui sert quand on <b>retire</b> une ligne du panier.",
+    code: `#[ORM\\JoinColumn(nullable: false, onDelete: 'CASCADE')]  <span class="c">// côté base</span>\n#[ORM\\OneToMany(..., orphanRemoval: true)]             <span class="c">// côté Doctrine</span>`,
+    mots: ["onDelete CASCADE", "orphanRemoval", "clé étrangère", "intégrité"],
+    piege: "CASCADE = le <b>parent</b> est supprimé. orphanRemoval = l'<b>enfant</b> est retiré de la liste. Et c'est OrderItem (pas Order) qui garde <code>product_id</code>.",
+    voir: "schema"
+  },
+  {
+    theme: "Fixtures",
+    q: "À quoi servent les fixtures ? Pourquoi les installer en --dev ?",
+    oral: "Les fixtures remplissent la base avec des <b>données de test</b>, identiques à chaque fois : nos 9 produits de la maquette et un compte de test. On les installe en <code>--dev</code> car elles ne servent qu'en développement : <b>jamais en production</b>, où elles videraient la vraie base.",
+    code: `composer require --dev orm-fixtures zenstruck/foundry\nsymfony console doctrine:fixtures:load   <span class="c">// vide la base puis la remplit</span>`,
+    mots: ["orm-fixtures", "zenstruck/foundry", "Factory", "Faker fr_FR", "AppFixtures", "--dev", "require-dev"],
+    piege: "<code>doctrine:fixtures:load</code> <b>vide</b> la base avant de la remplir. Voilà pourquoi jamais en production."
+  },
+  {
+    theme: "Sécurité",
+    q: "Comment le mot de passe est-il protégé ?",
+    oral: "Il est <b>haché</b> avec le hasher de Symfony (bcrypt) : on ne peut pas retrouver le mot de passe à partir du hash. À la connexion, Symfony hache ce que tape le client et compare. Pour les fixtures, le hachage se fait dans <code>UserFactory</code>.",
+    code: `<span class="c">// UserFactory.php</span>\n->afterInstantiate(fn(User $user) => $user->setPassword(\n    $this->hasher->hashPassword($user, $user->getPassword())\n))`,
+    mots: ["hachage", "irréversible", "UserPasswordHasherInterface", "bcrypt", "$2y$13$", "afterInstantiate"],
+    piege: "Hacher n'est <b>pas</b> chiffrer : un chiffrement se déchiffre, un hachage non. Et le hachage des fixtures n'est pas dans un controller, mais dans la factory."
+  },
+  {
+    theme: "Twig",
+    q: "Comment avez-vous organisé le header et le footer ?",
+    oral: "Dans <code>base.html.twig</code>, le squelette commun à toutes les pages. Le header et le footer sont dans des fichiers séparés du dossier <code>partials</code>, ajoutés avec <code>include</code>. Chaque page fait <code>extends</code> de base et remplit le <code>block body</code>.",
+    code: `{% include 'partials/_header.html.twig' %}\n&lt;main class="main"&gt;{% block body %}{% endblock %}&lt;/main&gt;\n{% include 'partials/_footer.html.twig' %}`,
+    mots: ["base.html.twig", "extends", "include", "block", "partials", "_header", "app.user", "path()"],
+    piege: "Le header change selon <code>app.user</code> : connecté → Panier, Mon compte, Déconnexion ; sinon → Connexion, Inscription."
+  },
+  {
+    theme: "Green code",
+    q: "Comment avez-vous respecté le green code ?",
+    oral: "Les specs demandent deux choses. Le <b>CSS et le JS sont minifiés</b> par <code>sensiolabs/minify-bundle</code> au moment de <code>asset-map:compile</code> : <code>app.css</code> passe de 2267 à 870 octets. Les <b>images sont en WebP</b> : le logo passe de 1940 à 1288 octets.",
+    code: `composer require sensiolabs/minify-bundle\nsymfony console asset-map:compile   <span class="c">// copie ET minifie dans public/assets</span>`,
+    mots: ["minification", "minify-bundle", "AssetMapper", "asset-map:compile", "WebP", "width / height", "poids des pages"],
+    piege: "<code>asset-map:compile</code> seul ne minifie pas : c'est le bundle qui ajoute la minification. Les dimensions <code>width</code>/<code>height</code> du logo évitent que la page saute au chargement."
+  },
+  {
+    theme: "Données",
+    q: "Pourquoi les tables user et order sont-elles entre guillemets ?",
+    oral: "<code>user</code> et <code>order</code> sont des <b>mots réservés</b> en SQL (<code>ORDER BY</code>, utilisateur PostgreSQL). Les guillemets disent à la base qu'il s'agit d'un nom de table.",
+    code: "#[ORM\\Table(name: '`order`')]",
+    mots: ["mot réservé", "SQL", "ORM\\Table"]
+  }
+];
+
+const liste = document.getElementById("liste-questions");
+const fleche = `<svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A7A72" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>`;
+function contenu(q) {
+  return `<div class="oral"><b>À dire :</b> ${q.oral}</div>
+    ${q.code ? `<pre>${q.code}</pre>` : ""}
+    <div class="mots">${q.mots.map(m => `<span class="mot">${m}</span>`).join("")}</div>
+    ${q.piege ? `<div class="piege"><b>Piège :</b> ${q.piege}</div>` : ""}
+    ${q.voir ? `<p style="margin:12px 0 0"><button class="bouton" data-aller="${q.voir}">Voir l'animation →</button></p>` : ""}`;
+}
+QUESTIONS.forEach((q, i) => {
+  const d = document.createElement("div");
+  d.className = "question"; d.dataset.theme = q.theme; d.dataset.i = i;
+  d.innerHTML = `<div class="entete"><span class="etiquette">${q.theme}</span><span class="q">${q.q}</span>${fleche}</div>
+    <div class="corps"><div><div class="interieur">${contenu(q)}</div></div></div>`;
+  d.querySelector(".entete").addEventListener("click", () => d.classList.toggle("ouverte"));
+  liste.appendChild(d);
+});
+liste.addEventListener("click", e => { const b = e.target.closest("[data-aller]"); if (b) afficher(b.dataset.aller); });
+
+// Filtres par thème
+const themes = ["Tout", ...new Set(QUESTIONS.map(q => q.theme))];
+const zoneFiltres = document.getElementById("filtres");
+let themeActif = "Tout";
+themes.forEach(t => {
+  const b = document.createElement("button");
+  b.className = "filtre" + (t === "Tout" ? " actif" : ""); b.textContent = t;
+  b.addEventListener("click", () => {
+    themeActif = t;
+    zoneFiltres.querySelectorAll(".filtre").forEach(f => f.classList.toggle("actif", f === b));
+    filtrer();
+  });
+  zoneFiltres.insertBefore(b, document.getElementById("hasard"));
+});
+
+// Recherche (sans tenir compte des accents ni des majuscules)
+const sansAccent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const champ = document.getElementById("recherche");
+function surligner(html, mot) {
+  if (!mot) return html;
+  return html.replace(/(<[^>]+>)|([^<]+)/g, (t, balise, texte) => {
+    if (balise) return balise;
+    const s = sansAccent(texte); let r = "", pos = 0, k;
+    while ((k = s.indexOf(mot, pos)) !== -1) { r += texte.slice(pos, k) + "<mark>" + texte.slice(k, k + mot.length) + "</mark>"; pos = k + mot.length; }
+    return r + texte.slice(pos);
+  });
+}
+function filtrer() {
+  const mot = sansAccent(champ.value.trim());
+  let n = 0;
+  liste.querySelectorAll(".question").forEach(d => {
+    const q = QUESTIONS[d.dataset.i];
+    const texte = sansAccent([q.theme, q.q, q.oral, q.code || "", q.mots.join(" "), q.piege || ""].join(" ").replace(/<[^>]+>/g, ""));
+    const ok = (themeActif === "Tout" || q.theme === themeActif) && (!mot || texte.includes(mot));
+    d.style.display = ok ? "" : "none";
+    d.querySelector(".q").innerHTML = surligner(q.q, mot);
+    d.querySelector(".interieur").innerHTML = surligner(contenu(q), mot);
+    d.classList.toggle("ouverte", ok && !!mot);
+    if (ok) n++;
+  });
+  document.getElementById("aucun").style.display = n ? "none" : "block";
+}
+champ.addEventListener("input", () => {
+  if (champ.value.trim()) afficher("questions");
+  filtrer();
+});
+
+// Mode entraînement
+let derniere = -1;
+function tirer() {
+  let i; do { i = Math.floor(Math.random() * QUESTIONS.length); } while (i === derniere && QUESTIONS.length > 1);
+  derniere = i;
+  const q = QUESTIONS[i];
+  document.getElementById("e-theme").textContent = q.theme;
+  document.getElementById("e-question").textContent = q.q;
+  const r = document.getElementById("e-reponse");
+  r.classList.remove("vue"); r.innerHTML = contenu(q);
+  document.getElementById("e-voir").style.display = "";
+}
+document.getElementById("hasard").onclick = () => { tirer(); document.getElementById("voile").classList.add("ouvert"); };
+document.getElementById("e-voir").onclick = e => { document.getElementById("e-reponse").classList.add("vue"); e.target.style.display = "none"; };
+document.getElementById("e-autre").onclick = tirer;
+document.getElementById("e-fermer").onclick = () => document.getElementById("voile").classList.remove("ouvert");
+document.getElementById("voile").addEventListener("click", e => {
+  if (e.target.id === "voile") e.currentTarget.classList.remove("ouvert");
+  const b = e.target.closest("[data-aller]");
+  if (b) { e.currentTarget.classList.remove("ouvert"); afficher(b.dataset.aller); }
+});
+
+/* ======================================================
+   4. À VENIR
+   ====================================================== */
+const AVENIR = [
+  ["Inscription et connexion", "make:registration-form, form_login dans security.yaml, Validator et UniqueEntity."],
+  ["Accueil et page produit", "ProductRepository dans le controller, liste des produits et page détail."],
+  ["Panier (pages)", "Ajouter, vider, valider : le controller qui utilise Order et OrderItem."],
+  ["Mon compte", "Liste des commandes validées, activation de l'API, suppression du compte."],
+  ["API et token JWT", "POST /api/login → token, GET /api/products ; 403 si l'API n'est pas activée."],
+  ["Photos des produits en WebP", "Même méthode que le logo, pour alléger les pages."]
+];
+document.getElementById("grille-avenir").innerHTML = AVENIR.map(([t, p]) =>
+  `<div class="avenir-carte"><span class="etiquette avenir">à venir</span><h3>${t}</h3><p>${p}</p></div>`).join("");
+
+/* ======================================================
+   NAVIGATION ET CLAVIER
+   ====================================================== */
+function afficher(page) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("actif", b.dataset.page === page));
+  document.querySelectorAll("section.page").forEach(s => s.classList.toggle("visible", s.id === "page-" + page));
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => afficher(b.dataset.page)));
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== champ) { e.preventDefault(); champ.focus(); champ.select(); }
+  if (e.key === "Escape") {
+    document.getElementById("voile").classList.remove("ouvert");
+    if (document.activeElement === champ) { champ.value = ""; filtrer(); champ.blur(); }
+  }
+});
+</script>
+</body>
+</html>
