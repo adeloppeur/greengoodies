@@ -114,6 +114,115 @@ a {
     object-fit: cover;                        /* remplit sa moitié sans être déformée */
 }
 
+/* ---------- Accueil : "Nos produits" ---------- */
+.produits-titre {
+    padding: 38px 100px;                      /* même marge gauche que le menu */
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;                /* "NOS PRODUITS" en majuscules comme la maquette */
+}
+
+.produits-grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 3 cartes par ligne (480px chacune sur un écran de 1440px) */
+}
+
+.carte-produit img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 473;                  /* proportions de la carte Figma */
+    object-fit: cover;                        /* les photos en hauteur ou en largeur sont recadrées pareil */
+}
+
+.carte-produit-texte {
+    padding: 40px 20px 28px;
+    text-align: center;
+}
+
+.carte-produit-texte h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.carte-produit-description {
+    font-size: 14px;
+    font-weight: 300;
+    color: #6F6F6F;                           /* gris plus clair que le texte */
+    margin-bottom: 22px;
+}
+
+.carte-produit-prix {
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 45px;
+}
+
+.carte-produit-lien {
+    font-size: 14px;
+}
+
+.carte-produit-lien:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Accueil : "Notre conviction" et "Nos valeurs" ---------- */
+.bloc {
+    display: grid;
+    height: 645px;                            /* hauteur relevée dans Figma */
+    grid-template-rows: 100%;                 /* la ligne fait exactement la hauteur du bloc : sinon la photo
+                                                 prenait sa hauteur naturelle et débordait sur les grands écrans */
+    overflow: hidden;                         /* sécurité : rien ne dépasse du bloc */
+}
+
+.bloc-conviction {
+    grid-template-columns: 2fr 1fr;           /* texte sur 2/3, photo sur 1/3 */
+    background-color: #EAE3D5;                /* beige de la maquette */
+}
+
+.bloc-valeurs {
+    grid-template-columns: 1fr 2fr;           /* photo sur 1/3, texte sur 2/3 */
+    background-color: var(--vert-clair);
+}
+
+.bloc img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bloc-texte {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;                /* texte posé en bas du bloc */
+    padding: 40px;
+}
+
+.bloc-texte h2 {
+    font-size: 19px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.bloc-texte p {
+    max-width: 470px;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.3;
+}
+
+/* "Nos valeurs" : le texte est à droite du bloc vert */
+.bloc-valeurs .bloc-texte {
+    align-items: flex-end;
+}
+
+.bloc-valeurs .bloc-texte > * {
+    width: 470px;                             /* le titre et les lignes restent alignés à gauche entre eux */
+}
+
 /* ---------- Connexion et inscription (maquettes Figma) ---------- */
 /* La page est coupée en deux : la photo à gauche, le formulaire à droite */
 /* .main prend déjà toute la hauteur entre le menu et le footer : on y étire .auth */
@@ -268,6 +377,44 @@ a {
         gap: 20px;
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    /* accueil : une seule carte produit par ligne */
+    .produits-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .produits-titre {
+        padding: 30px 20px;
+    }
+
+    /* accueil : conviction / valeurs, le texte puis la photo */
+    .bloc,
+    .bloc-conviction,
+    .bloc-valeurs {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+    }
+
+    .bloc img {
+        height: 260px;
+    }
+
+    .bloc-valeurs img {
+        order: 2;                             /* photo sous le texte, comme pour conviction */
+    }
+
+    .bloc-texte {
+        padding: 30px 20px;
+    }
+
+    .bloc-valeurs .bloc-texte {
+        align-items: stretch;
+    }
+
+    .bloc-valeurs .bloc-texte > * {
+        width: auto;
     }
 
     /* accueil : la photo passe sous le texte */

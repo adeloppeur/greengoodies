@@ -421,7 +421,9 @@ const STEPS = [
   plan: [
     "✓ Hero header « Bienvenue » : texte sur fond vert pâle à gauche, photo à droite (maquette Figma)",
     "✓ Green code : photo d'accueil en WebP (5 280 → 108 Ko, 1 000 px de large suffisent pour une demi-page)",
-    "Liste des produits : photo, nom, prix, description courte, bouton « Voir le produit »",
+    "✓ « Nos produits » : grille de 3 colonnes ; HomeController reçoit ProductRepository et envoie findAll() à la vue, une boucle {% for %} affiche chaque carte",
+    "✓ Green code : 9 photos produits en WebP (de 0,4 à 8 Mo chacune → 21 à 81 Ko), loading=\"lazy\" pour ne charger que ce qui est visible",
+    "✓ Blocs « Notre conviction » et « Nos valeurs » de la maquette (photo des fleurs réutilisée, sacs verts en WebP : 5,8 Mo → 11 Ko)",
     "Page produit : description longue et formulaire de quantité"
   ] },
 { titre: "Panier et commande", statut: "todo",

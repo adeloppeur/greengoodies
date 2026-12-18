@@ -17,5 +17,48 @@
         </div>
     </section>
 
-    {# la liste des produits viendra ici (prochaine étape) #}
+    {# Liste des produits (specs) : photo, nom, prix, description courte, bouton "Voir le produit" #}
+    <section class="produits">
+        <h2 class="produits-titre">Nos produits</h2>
+
+        <div class="produits-grille">
+            {# products vient du HomeController ($productRepository->findAll()) #}
+            {% for product in products %}
+                <article class="carte-produit">
+                    {# le nom du fichier est rangé dans la colonne picture (fixtures) ; loading="lazy" = chargée seulement quand on y arrive (green code) #}
+                    <img src="{{ asset('images/' ~ product.picture) }}" alt="{{ product.name }}" width="480" height="473" loading="lazy">
+
+                    <div class="carte-produit-texte">
+                        <h3>{{ product.name }}</h3>
+                        <p class="carte-produit-description">{{ product.shortDescription }}</p>
+                        {# 24.99 -> "24,99€" : virgule à la française #}
+                        <p class="carte-produit-prix">{{ product.price|number_format(2, ',', ' ') }}€</p>
+                        {# la page produit arrive à l'étape suivante : lien provisoire #}
+                        <a href="#" class="carte-produit-lien">Voir le produit</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# Deux blocs de présentation de la maquette (texte en bas, photo sur le côté) #}
+    <section class="bloc bloc-conviction">
+        <div class="bloc-texte">
+            <h2>Notre conviction</h2>
+            <p>Chez GreenGoodies, nous croyons en un monde où le commerce peut être synonyme de bien-être pour la planète et ses habitants. Notre mission est de vous proposer une sélection rigoureuse de produits qui allient qualité, durabilité et éthique</p>
+        </div>
+        {# même photo que la page connexion : déjà en cache dans le navigateur, rien de plus à télécharger #}
+        <img src="{{ asset('images/rouge.webp') }}" alt="" width="735" height="988" loading="lazy">
+    </section>
+
+    <section class="bloc bloc-valeurs">
+        {# 11 Ko en webp au lieu de 5,8 Mo en jpg #}
+        <img src="{{ asset('images/valeurs.webp') }}" alt="" width="720" height="1080" loading="lazy">
+        <div class="bloc-texte">
+            <h2>Nos valeurs</h2>
+            <p>Durabilité : Nous sélectionnons soigneusement des produits qui respectent l'environnement et favorisent la durabilité.</p>
+            <p>Éthique : Nous nous engageons à travailler avec des partenaires et des fournisseurs qui partagent nos valeurs éthiques.</p>
+            <p>Écologie : Nous encourageons des pratiques respectueuses de l'écosystème et privilégions les matériaux écologiques.</p>
+        </div>
+    </section>
 {% endblock %}
