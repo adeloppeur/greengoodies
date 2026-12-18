@@ -705,7 +705,7 @@ const QUESTIONS = [
   {
     theme: "Green code",
     q: "Comment avez-vous respecté le green code ?",
-    oral: "Les specs demandent deux choses. Le <b>CSS et le JS sont minifiés</b> par <code>sensiolabs/minify-bundle</code> au moment de <code>asset-map:compile</code> : <code>app.css</code> passe de 2267 à 870 octets. Les <b>images sont en WebP</b> : le logo passe de 1940 à 1288 octets.",
+    oral: "Les specs demandent deux choses. Le <b>CSS et le JS sont minifiés</b> par <code>sensiolabs/minify-bundle</code> au moment de <code>asset-map:compile</code> : <code>app.css</code> passe de 2267 à 870 octets. Les <b>images sont en WebP</b> : le logo passe de 1940 à 1288 octets, et les photos des pages Connexion / Inscription de 949 Ko à 37 Ko et de 1 364 Ko à 103 Ko.",
     code: `composer require sensiolabs/minify-bundle\nsymfony console asset-map:compile   <span class="c">// copie ET minifie dans public/assets</span>`,
     mots: ["minification", "minify-bundle", "AssetMapper", "asset-map:compile", "WebP", "width / height", "poids des pages"],
     piege: "<code>asset-map:compile</code> seul ne minifie pas : c'est le bundle qui ajoute la minification. Les dimensions <code>width</code>/<code>height</code> du logo évitent que la page saute au chargement."

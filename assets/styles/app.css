@@ -73,37 +73,62 @@ a {
     font-size: 14px;
 }
 
-/* ---------- Formulaires (connexion, inscription) ---------- */
-/* Style simple en attendant les captures Figma de ces pages */
-.formulaire {
-    max-width: 420px;
-    margin: 60px auto;           /* centré dans la page */
-    padding: 0 20px;
+/* ---------- Connexion et inscription (maquettes Figma) ---------- */
+/* La page est coupée en deux : la photo à gauche, le formulaire à droite */
+.auth {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* deux moitiés égales */
 }
 
-.formulaire h1 {
-    font-size: 28px;
-    font-weight: 400;
-    margin-bottom: 30px;
+.auth-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;           /* la photo remplit sa moitié sans être déformée */
+}
+
+.auth-formulaire {
+    max-width: 580px;            /* 480px de formulaire + 100px de marge */
+    padding: 92px 100px 60px;    /* marges relevées dans Figma */
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-formulaire h1 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 42px;
+}
+
+/* "Tous les champs sont obligatoires." sous le titre de l'inscription */
+.auth-formulaire h1:has(+ .indication) {
+    margin-bottom: 8px;
+}
+
+.indication {
+    font-size: 11px;
+    margin-bottom: 26px;
 }
 
 .champ {
     display: flex;
     flex-direction: column;      /* étiquette au-dessus du champ */
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 10px;
+    margin-bottom: 31px;
 }
 
 .champ label {
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 300;
 }
 
 .champ input[type="text"],
 .champ input[type="email"],
 .champ input[type="password"] {
-    padding: 10px 12px;
-    border: 1px solid #CCCCCC;
-    border-radius: 6px;
+    height: 67px;                /* champs hauts et carrés comme sur la maquette */
+    padding: 0 16px;
+    border: 1px solid #4F4F4F;
+    border-radius: 0;
     font: inherit;
     background-color: #FFFFFF;
 }
@@ -111,24 +136,36 @@ a {
 .champ-case {
     flex-direction: row;         /* case à cocher et texte sur la même ligne */
     align-items: center;
+    gap: 8px;
+}
+
+.champ-case input {
+    width: 18px;
+    height: 18px;
+    accent-color: #545454;       /* couleur de la coche */
 }
 
 .bouton {
     width: 100%;
-    padding: 12px;
+    height: 77px;
     border: none;
-    border-radius: 6px;
-    background-color: var(--texte);
+    border-radius: 0;
+    background-color: #545454;   /* gris foncé de la maquette */
     color: #FFFFFF;
     font: inherit;
+    font-size: 14px;
     cursor: pointer;
-    margin-top: 10px;
+}
+
+.bouton:hover {
+    background-color: var(--texte);
 }
 
 /* message "Identifiants incorrects" */
 .erreur {
     color: #C0392B;
-    margin-bottom: 16px;
+    font-size: 14px;
+    margin-bottom: 20px;
 }
 
 /* erreurs sous chaque champ : form_errors() fait une liste <ul> */
@@ -138,17 +175,21 @@ a {
     font-size: 13px;
 }
 
+/* erreurs du mot de passe et de la case CGU : placées après le bloc du champ */
 .erreur-champ:not(:empty) {
-    margin: -10px 0 12px;        /* collé au champ du dessus */
+    margin: -24px 0 24px;        /* remonte sous le champ du dessus */
 }
 
+/* erreurs dans le bloc du champ : juste sous la case */
+.champ > .erreur-champ:not(:empty) {
+    margin: -4px 0 0;
+}
+
+/* lien souligné et centré sous le bouton */
 .lien-bas {
+    align-self: center;
     margin-top: 24px;
-    font-size: 14px;
-    text-align: center;
-}
-
-.lien-bas a {
+    font-size: 13px;
     text-decoration: underline;
 }
 
@@ -168,5 +209,18 @@ a {
         gap: 20px;
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    /* connexion / inscription : la photo passe au-dessus du formulaire */
+    .auth {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-photo img {
+        height: 200px;
+    }
+
+    .auth-formulaire {
+        padding: 40px 20px;
     }
 }

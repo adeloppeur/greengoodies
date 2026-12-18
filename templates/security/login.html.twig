@@ -3,33 +3,41 @@
 {% block title %}Connexion - GreenGoodies{% endblock %}
 
 {% block body %}
-    <div class="formulaire">
-        <h1>Connexion</h1>
+    {# Maquette Figma : photo à gauche, formulaire à droite #}
+    <div class="auth">
+        <div class="auth-photo">
+            {# photo en webp (37 Ko au lieu de 949 Ko en png) ; alt vide car elle est juste décorative #}
+            <img src="{{ asset('images/rouge.webp') }}" alt="" width="735" height="988">
+        </div>
 
-        {# form_login de security.yaml vérifie ce formulaire : les noms _username et _password sont imposés #}
-        <form method="post">
-            {# error est rempli par le controller si l'email ou le mot de passe est faux #}
-            {% if error %}
-                <p class="erreur">Identifiants incorrects</p>
-            {% endif %}
+        <div class="auth-formulaire">
+            <h1>Connexion</h1>
 
-            <div class="champ">
-                <label for="username">Email</label>
-                {# last_username : on remet l'email déjà tapé #}
-                <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
-            </div>
+            {# form_login de security.yaml vérifie ce formulaire : les noms _username et _password sont imposés #}
+            <form method="post">
+                {# error est rempli par le controller si l'email ou le mot de passe est faux #}
+                {% if error %}
+                    <p class="erreur">Identifiants incorrects</p>
+                {% endif %}
 
-            <div class="champ">
-                <label for="password">Mot de passe</label>
-                <input type="password" name="_password" id="password" autocomplete="current-password" required>
-            </div>
+                <div class="champ">
+                    <label for="username">Adresse email</label>
+                    {# last_username : on remet l'email déjà tapé #}
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
+                </div>
 
-            {# jeton anti-CSRF : prouve que le formulaire vient bien de notre site #}
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <div class="champ">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" name="_password" id="password" autocomplete="current-password" required>
+                </div>
 
-            <button type="submit" class="bouton">Se connecter</button>
-        </form>
+                {# jeton anti-CSRF : prouve que le formulaire vient bien de notre site #}
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
-        <p class="lien-bas">Pas encore de compte ? <a href="{{ path('app_register') }}">S'inscrire</a></p>
+                <button type="submit" class="bouton">Se connecter</button>
+            </form>
+
+            <a href="{{ path('app_register') }}" class="lien-bas">Pas encore de compte ? S'inscrire</a>
+        </div>
     </div>
 {% endblock %}

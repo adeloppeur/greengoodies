@@ -13,28 +13,38 @@
 {% endmacro %}
 
 {% block body %}
-    <div class="formulaire">
-        <h1>Inscription</h1>
+    {# Maquette Figma : photo à gauche, formulaire à droite #}
+    <div class="auth">
+        <div class="auth-photo">
+            {# photo en webp (103 Ko au lieu de 1 364 Ko en png) ; alt vide car elle est juste décorative #}
+            <img src="{{ asset('images/vert.webp') }}" alt="" width="734" height="1104">
+        </div>
 
-        {# novalidate : on coupe les bulles du navigateur pour que ce soit Symfony qui vérifie (specs) #}
-        {{ form_start(registrationForm, {attr: {novalidate: 'novalidate'}}) }}
-            {{ _self.champ(registrationForm.firstname) }}
-            {{ _self.champ(registrationForm.lastname) }}
-            {{ _self.champ(registrationForm.email) }}
-            {{ _self.champ(registrationForm.plainPassword.first) }}
-            {{ _self.champ(registrationForm.plainPassword.second) }}
-            {# erreurs du mot de passe lui-même (vide, trop court, pas identique) #}
-            <div class="erreur-champ">{{ form_errors(registrationForm.plainPassword) }}</div>
+        <div class="auth-formulaire">
+            <h1>Inscription</h1>
+            <p class="indication">Tous les champs sont obligatoires.</p>
 
-            <div class="champ champ-case">
-                {{ form_widget(registrationForm.agreeTerms) }}
-                {{ form_label(registrationForm.agreeTerms) }}
-            </div>
-            <div class="erreur-champ">{{ form_errors(registrationForm.agreeTerms) }}</div>
+            {# novalidate : on coupe les bulles du navigateur pour que ce soit Symfony qui vérifie (specs) #}
+            {{ form_start(registrationForm, {attr: {novalidate: 'novalidate'}}) }}
+                {# même ordre que la maquette : Nom avant Prénom #}
+                {{ _self.champ(registrationForm.lastname) }}
+                {{ _self.champ(registrationForm.firstname) }}
+                {{ _self.champ(registrationForm.email) }}
+                {{ _self.champ(registrationForm.plainPassword.first) }}
+                {{ _self.champ(registrationForm.plainPassword.second) }}
+                {# erreurs du mot de passe lui-même (vide, trop court, pas identique) #}
+                <div class="erreur-champ">{{ form_errors(registrationForm.plainPassword) }}</div>
 
-            <button type="submit" class="bouton">S'inscrire</button>
-        {{ form_end(registrationForm) }}
+                <div class="champ champ-case">
+                    {{ form_widget(registrationForm.agreeTerms) }}
+                    {{ form_label(registrationForm.agreeTerms) }}
+                </div>
+                <div class="erreur-champ">{{ form_errors(registrationForm.agreeTerms) }}</div>
 
-        <p class="lien-bas">Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+                <button type="submit" class="bouton">S'inscrire</button>
+            {{ form_end(registrationForm) }}
+
+            <a href="{{ path('app_login') }}" class="lien-bas">Déjà un compte ? Se connecter</a>
+        </div>
     </div>
 {% endblock %}

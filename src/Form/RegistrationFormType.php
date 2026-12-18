@@ -27,17 +27,17 @@ class RegistrationFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder
-            ->add('firstname', TextType::class, [         // colonne firstname de User
-                'label' => 'Prénom',
-                'empty_data' => '',                       // champ vide = texte vide (et pas null, que setFirstname refuse)
-            ])
+        $builder                                          // même ordre que la maquette : Nom puis Prénom
             ->add('lastname', TextType::class, [          // colonne lastname de User
                 'label' => 'Nom',
+                'empty_data' => '',                       // champ vide = texte vide (et pas null, que setLastname refuse)
+            ])
+            ->add('firstname', TextType::class, [         // colonne firstname de User
+                'label' => 'Prénom',
                 'empty_data' => '',
             ])
             ->add('email', EmailType::class, [            // colonne email de User
-                'label' => 'Email',
+                'label' => 'Adresse email',
                 'empty_data' => '',
             ])
             // RepeatedType = deux champs qui doivent être identiques (mot de passe + confirmation)
@@ -50,7 +50,7 @@ class RegistrationFormType extends AbstractType
                     'attr' => ['autocomplete' => 'new-password'],
                 ],
                 'second_options' => [
-                    'label' => 'Confirmation du mot de passe',
+                    'label' => 'Confirmation mot de passe',
                     'attr' => ['autocomplete' => 'new-password'],
                 ],
                 'constraints' => [
