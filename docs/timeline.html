@@ -416,8 +416,14 @@ const STEPS = [
     "UniqueEntity affiche une erreur propre ; la contrainte UNIQUE de la base reste en sécurité si deux inscriptions arrivent en même temps.",
     "Jeton CSRF caché dans le formulaire de connexion : un autre site ne peut pas envoyer le formulaire à la place du client."
   ] },
-{ titre: "Accueil et page produit", statut: "todo",
-  objectif: "Liste des produits avec description courte, page de détail avec le formulaire de quantité, photos des produits en WebP." },
+{ titre: "Accueil et page produit", statut: "current", date: "18/12/2026",
+  objectif: "Liste des produits avec description courte, page de détail avec le formulaire de quantité, photos des produits en WebP.",
+  plan: [
+    "✓ Hero header « Bienvenue » : texte sur fond vert pâle à gauche, photo à droite (maquette Figma)",
+    "✓ Green code : photo d'accueil en WebP (5 280 → 108 Ko, 1 000 px de large suffisent pour une demi-page)",
+    "Liste des produits : photo, nom, prix, description courte, bouton « Voir le produit »",
+    "Page produit : description longue et formulaire de quantité"
+  ] },
 { titre: "Panier et commande", statut: "todo",
   objectif: "Ajouter / mettre à jour, vider le panier, valider la commande avec un message de confirmation." },
 { titre: "Mon compte", statut: "todo",

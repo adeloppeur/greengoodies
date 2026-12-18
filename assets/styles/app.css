@@ -73,6 +73,47 @@ a {
     font-size: 14px;
 }
 
+/* ---------- Accueil : bandeau "Bienvenue" (Hero header) ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;            /* texte à gauche, photo à droite */
+    height: clamp(560px, calc(100vh - 81px), 800px);  /* remplit l'écran sous le menu (81px), sans exagérer */
+}
+
+.hero-texte {
+    background-color: var(--vert-clair);      /* vert pâle de la maquette */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;                  /* texte centré en hauteur */
+    padding: 0 100px 0 173px;                 /* marge gauche relevée dans Figma */
+}
+
+.hero-texte h1 {
+    font-size: 60px;
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+.hero-texte p {
+    max-width: 360px;                         /* lignes courtes comme sur la maquette */
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.25;
+    margin-bottom: 22px;
+}
+
+.hero-photo {
+    position: relative;                       /* même principe que les pages connexion / inscription */
+}
+
+.hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                        /* remplit sa moitié sans être déformée */
+}
+
 /* ---------- Connexion et inscription (maquettes Figma) ---------- */
 /* La page est coupée en deux : la photo à gauche, le formulaire à droite */
 /* .main prend déjà toute la hauteur entre le menu et le footer : on y étire .auth */
@@ -227,6 +268,25 @@ a {
         gap: 20px;
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    /* accueil : la photo passe sous le texte */
+    .hero {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .hero-texte {
+        padding: 40px 20px;
+    }
+
+    .hero-texte h1 {
+        font-size: 40px;
+        margin-bottom: 20px;
+    }
+
+    .hero-photo {
+        height: 260px;
     }
 
     /* connexion / inscription : la photo passe au-dessus du formulaire */

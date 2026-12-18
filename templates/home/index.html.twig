@@ -1,20 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}GreenGoodies{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    {# Hero header (specs) : bandeau de bienvenue sous le menu, texte à gauche et photo à droite #}
+    <section class="hero">
+        <div class="hero-texte">
+            <h1>Bienvenue</h1>
+            <p>Découvrez notre univers de produits durables et éthiques pour une consommation responsable</p>
+            <p>Retrouvez des articles d'hygiène &amp; beauté, des accessoires &amp; boissons et du prêt à porter</p>
+        </div>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+        <div class="hero-photo">
+            {# photo en webp : 108 Ko au lieu de 5,3 Mo en jpg (green code) ; alt vide car décorative #}
+            <img src="{{ asset('images/accueil.webp') }}" alt="" width="1000" height="1333">
+        </div>
+    </section>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/delar/Desktop/greengoodies/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>C:/Users/delar/Desktop/greengoodies/templates/home/index.html.twig</code></li>
-    </ul>
-</div>
+    {# la liste des produits viendra ici (prochaine étape) #}
 {% endblock %}
