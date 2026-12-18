@@ -75,21 +75,34 @@ a {
 
 /* ---------- Connexion et inscription (maquettes Figma) ---------- */
 /* La page est coupée en deux : la photo à gauche, le formulaire à droite */
+/* .main prend déjà toute la hauteur entre le menu et le footer : on y étire .auth */
+.main:has(> .auth) {
+    display: flex;
+}
+
 .auth {
+    flex: 1;                          /* occupe tout l'espace libre : le footer reste en bas */
     display: grid;
     grid-template-columns: 1fr 1fr;   /* deux moitiés égales */
 }
 
+.auth-photo {
+    position: relative;          /* repère pour placer la photo */
+}
+
+/* La photo est "posée" sur sa moitié (absolute) : elle ne pousse plus la page vers le bas,
+   c'est la hauteur de l'écran (ou du formulaire) qui décide, et la photo s'adapte. */
 .auth-photo img {
-    display: block;
+    position: absolute;
+    inset: 0;                    /* colle aux 4 bords de sa moitié */
     width: 100%;
     height: 100%;
-    object-fit: cover;           /* la photo remplit sa moitié sans être déformée */
+    object-fit: cover;           /* remplit la place sans être déformée (quitte à rogner un peu) */
 }
 
 .auth-formulaire {
     max-width: 580px;            /* 480px de formulaire + 100px de marge */
-    padding: 92px 100px 60px;    /* marges relevées dans Figma */
+    padding: 60px 100px 40px;    /* resserré pour que la page tienne dans l'écran sans défiler */
     display: flex;
     flex-direction: column;
 }
@@ -97,7 +110,7 @@ a {
 .auth-formulaire h1 {
     font-size: 20px;
     font-weight: 500;
-    margin-bottom: 42px;
+    margin-bottom: 30px;
 }
 
 /* "Tous les champs sont obligatoires." sous le titre de l'inscription */
@@ -107,14 +120,14 @@ a {
 
 .indication {
     font-size: 11px;
-    margin-bottom: 26px;
+    margin-bottom: 20px;
 }
 
 .champ {
     display: flex;
     flex-direction: column;      /* étiquette au-dessus du champ */
-    gap: 10px;
-    margin-bottom: 31px;
+    gap: 6px;
+    margin-bottom: 18px;
 }
 
 .champ label {
@@ -125,7 +138,7 @@ a {
 .champ input[type="text"],
 .champ input[type="email"],
 .champ input[type="password"] {
-    height: 67px;                /* champs hauts et carrés comme sur la maquette */
+    height: 50px;                /* champs carrés comme sur la maquette, un peu moins hauts */
     padding: 0 16px;
     border: 1px solid #4F4F4F;
     border-radius: 0;
@@ -147,7 +160,7 @@ a {
 
 .bouton {
     width: 100%;
-    height: 77px;
+    height: 58px;
     border: none;
     border-radius: 0;
     background-color: #545454;   /* gris foncé de la maquette */
@@ -175,14 +188,19 @@ a {
     font-size: 13px;
 }
 
+/* pas d'erreur = pas de place prise */
+.erreur-champ:empty {
+    display: none;
+}
+
 /* erreurs du mot de passe et de la case CGU : placées après le bloc du champ */
 .erreur-champ:not(:empty) {
-    margin: -24px 0 24px;        /* remonte sous le champ du dessus */
+    margin: -14px 0 16px;        /* remonte sous le champ du dessus */
 }
 
 /* erreurs dans le bloc du champ : juste sous la case */
 .champ > .erreur-champ:not(:empty) {
-    margin: -4px 0 0;
+    margin: -2px 0 0;
 }
 
 /* lien souligné et centré sous le bouton */
@@ -216,8 +234,8 @@ a {
         grid-template-columns: 1fr;
     }
 
-    .auth-photo img {
-        height: 200px;
+    .auth-photo {
+        height: 200px;           /* bandeau photo au-dessus du formulaire */
     }
 
     .auth-formulaire {
